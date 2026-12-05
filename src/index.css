@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: #0B0D10;
+    color: #E6E9EF;
+    user-select: none;
+  }
+
+  input, textarea, select {
+    user-select: text;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom precision dark scrollbars for NLE panels & timeline */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0E1116;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #28303D;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3A4556;
+}
+
+/* Precision range sliders */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: #252C38;
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #38BDF8;
+  border: 2px solid #0B0D10;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #38BDF8;
+  border: 2px solid #0B0D10;
+  cursor: pointer;
+}
+
+/* Optional Studio Light Mode overrides while keeping video stage dark */
+.theme-light {
+  background-color: #EEF2F6 !important;
+  color: #0F172A !important;
+}
+.theme-light header,
+.theme-light aside,
+.theme-light section[aria-label="Multitrack Timeline"],
+.theme-light [role="dialog"] > div {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+  border-color: #CBD5E1 !important;
+}
+.theme-light [class*="bg-[#0"]:not([data-testid="preview-stage"]):not([data-testid="preview-canvas"]),
+.theme-light [class*="bg-[#1"]:not([data-testid^="timeline-clip-"]) {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+}
+.theme-light main,
+.theme-light section[aria-label="Video Preview"] > div:first-child,
+.theme-light section[aria-label="Video Preview"] > div:last-child,
+.theme-light section[aria-label="Multitrack Timeline"] > div:first-child {
+  background-color: #F1F5F9 !important;
+  color: #0F172A !important;
+}
+.theme-light [data-testid="preview-stage"] {
+  background-color: #0F141B !important;
+}
+.theme-light input:not([type="range"]):not([type="color"]),
+.theme-light select,
+.theme-light textarea {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  border-color: #CBD5E1 !important;
+}
+.theme-light [class*="border-[#1"],
+.theme-light [class*="border-[#2"] {
+  border-color: #CBD5E1 !important;
+}
+.theme-light .text-white,
+.theme-light .text-\[\#E6E9EF\],
+.theme-light .text-\[\#D2D7E0\],
+.theme-light .text-\[\#CBD2DC\] {
+  color: #0F172A !important;
+}
+.theme-light .text-\[\#9AA4B2\],
+.theme-light .text-\[\#8B95A5\],
+.theme-light .text-\[\#7D8796\] {
+  color: #475569 !important;
+}
+.theme-light .text-sky-300,
+.theme-light .text-sky-400 {
+  color: #0369A1 !important;
+}
+.theme-light .text-amber-300,
+.theme-light .text-amber-400 {
+  color: #B45309 !important;
+}
+.theme-light .text-emerald-300,
+.theme-light .text-emerald-400 {
+  color: #047857 !important;
+}
+.theme-light [data-testid^="timeline-clip-"] {
+  background-color: #1E293B !important;
+  color: #FFFFFF !important;
+}
+.theme-light [data-testid^="timeline-clip-"] .text-white {
+  color: #FFFFFF !important;
+}
+

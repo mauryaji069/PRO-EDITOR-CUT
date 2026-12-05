@@ -1,0 +1,6 @@
+{
+  "name": "POWER EDITOR PRO",
+  "description": "Professional desktop-grade multitrack video editor with 120+ transitions, 180+ video effects, 300+ fonts, visual keyframe animation, audio studio, AI tools, and real video export.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
